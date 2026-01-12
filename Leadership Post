@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leadership Perspectives | 16 Voices</title>
+  <meta name="description" content="Explore leadership quotes from our team—hover or tap to reveal perspectives." />
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#0f1620;
+      --text:#e8eef7;
+      --muted:#a9b6c7;
+      --ring: rgba(255,255,255,.18);
+      --shadow: 0 10px 30px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1200px 700px at 20% 10%, #132033 0%, var(--bg) 60%);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px 16px;
+    }
+
+    .wrap{
+      width:min(1180px, 100%);
+    }
+
+    header{
+      display:flex;
+      gap:14px;
+      align-items:flex-end;
+      justify-content:space-between;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    .title{
+      line-height:1.15;
+    }
+    .title h1{
+      font-size: clamp(22px, 2.4vw, 34px);
+      margin:0 0 6px 0;
+      letter-spacing:-.02em;
+    }
+    .title p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .hint{
+      color:var(--muted);
+      font-size:13px;
+      padding:10px 12px;
+      border:1px solid var(--ring);
+      border-radius:999px;
+      background: rgba(255,255,255,.03);
+      backdrop-filter: blur(8px);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:12px;
+    }
+
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 620px){
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+      .hint{ width:100%; text-align:center; }
+    }
+
+    .tile{
+      position:relative;
+      border-radius: var(--radius);
+      overflow:hidden;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      aspect-ratio: 1 / 1;
+      cursor:pointer;
+      outline:none;
+      transform: translateZ(0);
+    }
+
+    .tile:focus-visible{
+      box-shadow: 0 0 0 3px rgba(255,255,255,.24), var(--shadow);
+    }
+
+    .photo{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      filter: grayscale(1) contrast(1.05) brightness(.9);
+      transform: scale(1.02);
+      transition: filter .25s ease, transform .25s ease;
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      background: linear-gradient(
+        to top,
+        rgba(0,0,0,.75) 0%,
+        rgba(0,0,0,.35) 45%,
+        rgba(0,0,0,.10) 100%
+      );
+      opacity:.85;
+      transition: opacity .25s ease;
+    }
+
+    .meta{
+      position:absolute;
+      left:14px;
+      right:14px;
+      bottom:14px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      z-index:2;
+    }
+
+    .name{
+      font-weight:700;
+      font-size:14px;
+      letter-spacing:.01em;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .role{
+      color:var(--muted);
+      font-size:12px;
+      margin-top:-4px;
+    }
+
+    .quote{
+      font-size:13px;
+      line-height:1.35;
+      color: rgba(232,238,247,.96);
+      max-height: 0;
+      overflow:hidden;
+      opacity:0;
+      transition: max-height .25s ease, opacity .25s ease;
+    }
+
+    .badge{
+      position:absolute;
+      top:12px;
+      left:12px;
+      z-index:2;
+      font-size:12px;
+      color:rgba(232,238,247,.9);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      padding:6px 10px;
+      border-radius:999px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Reveal states: hover (desktop) + .active (mobile/click) */
+    .tile:hover .photo,
+    .tile.active .photo{
+      filter: grayscale(0) contrast(1.05) brightness(1);
+      transform: scale(1.06);
+    }
+    .tile:hover .overlay,
+    .tile.active .overlay{
+      opacity: .95;
+    }
+    .tile:hover .quote,
+    .tile.active .quote{
+      max-height: 140px;
+      opacity: 1;
+    }
+
+    footer{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:12px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    footer a{ color: rgba(232,238,247,.9); text-decoration: none; border-bottom:1px dotted rgba(232,238,247,.35); }
+    footer a:hover{ border-bottom-color: rgba(232,238,247,.7); }
+
+    /* Optional modal */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.62);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:50;
+    }
+    .modal-backdrop.open{ display:flex; }
+    .modal{
+      width:min(860px, 100%);
+      background: rgba(15,22,32,.96);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.55);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+    }
+    @media (max-width: 860px){
+      .modal{ grid-template-columns: 1fr; }
+    }
+    .modal img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      min-height: 260px;
+    }
+    .modal-content{
+      padding:18px 18px 16px 18px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .modal-content h2{
+      margin:0;
+      font-size:18px;
+      letter-spacing:-.01em;
+    }
+    .modal-content p{
+      margin:0;
+      color: var(--muted);
+      font-size:13px;
+      line-height:1.55;
+    }
+    .modal-quote{
+      margin-top:6px;
+      font-size:15px;
+      line-height:1.5;
+      color: rgba(232,238,247,.95);
+      padding:12px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .modal-actions{
+      margin-top:auto;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:flex-end;
+    }
+    .btn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(232,238,247,.95);
+      padding:10px 12px;
+      border-radius: 12px;
+      font-size:13px;
+      cursor:pointer;
+    }
+    .btn:hover{ background: rgba(255,255,255,.10); }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Leadership Perspectives</h1>
+        <p>Hover (desktop) or tap (mobile) to reveal each quote.</p>
+      </div>
+      <div class="hint">Tip: Tap a tile twice to open a full view.</div>
+    </header>
+
+    <main class="grid" id="grid"></main>
+
+    <footer>
+      <div>© <span id="year"></span> Your Company. All rights reserved.</div>
+      <div>Built for LinkedIn sharing • <a href="#" id="copyLink">Copy page link</a></div>
+    </footer>
+  </div>
+
+  <!-- Optional modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <img id="modalImg" alt="" />
+      <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <p id="modalRole"></p>
+        <div class="modal-quote" id="modalQuote"></div>
+        <div class="modal-actions">
+          <button class="btn" id="closeModal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    // 1) EDIT YOUR 16 ENTRIES
+    // =========================
+    // Replace image paths with hosted URLs (recommended: /images/*.jpg on the same site)
+    // Quotes: keep them short for best on-tile readability
+    const leaders = [
+      { name:"Leader 1", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader01.jpg" },
+      { name:"Leader 2", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader02.jpg" },
+      { name:"Leader 3", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader03.jpg" },
+      { name:"Leader 4", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader04.jpg" },
+      { name:"Leader 5", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader05.jpg" },
+      { name:"Leader 6", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader06.jpg" },
+      { name:"Leader 7", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader07.jpg" },
+      { name:"Leader 8", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader08.jpg" },
+      { name:"Leader 9", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader09.jpg" },
+      { name:"Leader 10", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader10.jpg" },
+      { name:"Leader 11", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader11.jpg" },
+      { name:"Leader 12", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader12.jpg" },
+      { name:"Leader 13", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader13.jpg" },
+      { name:"Leader 14", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader14.jpg" },
+      { name:"Leader 15", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader15.jpg" },
+      { name:"Leader 16", role:"Designation", quote:"Short, sharp leadership quote goes here.", img:"images/leader16.jpg" },
+    ];
+
+    // =========================
+    // 2) BUILD GRID
+    // =========================
+    const grid = document.getElementById('grid');
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+
+    leaders.forEach((p, idx) => {
+      const tile = document.createElement('button');
+      tile.className = 'tile';
+      tile.type = 'button';
+      tile.setAttribute('aria-label', `${p.name}: ${p.quote}`);
+      tile.dataset.index = idx;
+
+      tile.innerHTML = `
+        <span class="badge">${String(idx+1).padStart(2,'0')}</span>
+        <img class="photo" src="${p.img}" alt="${p.name}" loading="lazy" />
+        <div class="overlay"></div>
+        <div class="meta">
+          <div>
+            <div class="name">${p.name}</div>
+            <div class="role">${p.role}</div>
+          </div>
+          <div class="quote">“${p.quote}”</div>
+        </div>
+      `;
+
+      grid.appendChild(tile);
+    });
+
+    // =========================
+    // 3) INTERACTION
+    // - First tap: highlight on mobile
+    // - Second tap (same tile): open modal
+    // =========================
+    let lastActive = null;
+
+    function clearActive(exceptEl=null){
+      document.querySelectorAll('.tile.active').forEach(t => {
+        if (t !== exceptEl) t.classList.remove('active');
+      });
+    }
+
+    // Modal controls
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalRole = document.getElementById('modalRole');
+    const modalQuote = document.getElementById('modalQuote');
+    const closeModal = document.getElementById('closeModal');
+
+    function openModal(p){
+      modalImg.src = p.img;
+      modalImg.alt = p.name;
+      modalTitle.textContent = p.name;
+      modalRole.textContent = p.role;
+      modalQuote.textContent = `“${p.quote}”`;
+      modalBackdrop.classList.add('open');
+      modalBackdrop.setAttribute('aria-hidden','false');
+    }
+    function hideModal(){
+      modalBackdrop.classList.remove('open');
+      modalBackdrop.setAttribute('aria-hidden','true');
+    }
+    closeModal.addEventListener('click', hideModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) hideModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hideModal();
+    });
+
+    // Tile click/tap logic
+    grid.addEventListener('click', (e) => {
+      const tile = e.target.closest('.tile');
+      if (!tile) return;
+
+      const idx = Number(tile.dataset.index);
+      const p = leaders[idx];
+
+      // If tapping same tile again -> modal
+      if (lastActive === tile) {
+        openModal(p);
+        return;
+      }
+
+      // Activate and remember
+      clearActive(tile);
+      tile.classList.add('active');
+      lastActive = tile;
+    });
+
+    // Copy link helper (nice for internal sharing)
+    document.getElementById('copyLink').addEventListener('click', async (e) => {
+      e.preventDefault();
+      try{
+        await navigator.clipboard.writeText(location.href);
+        e.target.textContent = "Link copied";
+        setTimeout(()=> e.target.textContent = "Copy page link", 1200);
+      }catch{
+        alert("Copy not supported here. Please copy the URL from your address bar.");
+      }
+    });
+  </script>
+</body>
+</html>
